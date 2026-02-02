@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
 
-const repoName = "antesdepois";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim();
 
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: `/${repoName}`,
-  assetPrefix: `/${repoName}/`,
+  ...(basePath
+    ? {
+        basePath,
+        assetPrefix: `${basePath}/`,
+      }
+    : {}),
   images: {
     unoptimized: true,
   },
